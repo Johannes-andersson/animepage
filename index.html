@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniVerse — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">Ani<span>Verse</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="reviews.html">Movie Reviews</a></li>
+      <li><a href="art.html">Anime Art</a></li>
+    </ul>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <header class="hero">
+    <video autoplay muted loop playsinline>
+      <source src="header.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Anime &amp; <span>Manga</span></h1>
+      <p>Facts · Lore · Community Fanart</p>
+      <a href="#facts" class="btn btn-outline">Explore</a>
+    </div>
+    <div class="scroll-hint">Scroll<span></span></div>
+  </header>
+
+  <main>
+
+    <section id="facts">
+      <h2>Did You Know?</h2>
+      <div class="facts-grid">
+
+        <div class="fact-card">
+          <span class="tag">History</span>
+          <h3>Anime is over 100 years old</h3>
+          <p>The earliest known Japanese animated film, <em>Katsudō Shashin</em>, dates to around 1907 — predating the global popularity of anime by nearly a century.</p>
+        </div>
+
+        <div class="fact-card">
+          <span class="tag">Industry</span>
+          <h3>Over 13,000 anime titles exist</h3>
+          <p>As of the mid-2020s, more than 13,000 anime series and films have been produced, spanning every genre from slice-of-life to isekai.</p>
+        </div>
+
+        <div class="fact-card">
+          <span class="tag">Manga</span>
+          <h3>Manga outsells comics worldwide</h3>
+          <p>The global manga market has consistently outsold American comics since the early 2000s, with <em>One Piece</em> surpassing 530 million copies in circulation.</p>
+        </div>
+
+        <div class="fact-card">
+          <span class="tag">Record</span>
+          <h3>One Piece: longest-running shonen</h3>
+          <p>Eiichiro Oda's <em>One Piece</em> holds the Guinness World Record for the most copies published of a comic book series by a single author.</p>
+        </div>
+
+        <div class="fact-card">
+          <span class="tag">Studio</span>
+          <h3>Studio Ghibli needs no intro</h3>
+          <p><em>Spirited Away</em> (2001) was the first anime film to win an Academy Award for Best Animated Feature, cementing Ghibli's status as a cultural institution.</p>
+        </div>
+
+        <div class="fact-card">
+          <span class="tag">Culture</span>
+          <h3>Comiket draws 750,000+ visitors</h3>
+          <p>Tokyo's Comic Market (Comiket), held twice a year, is the world's largest self-published comics fair — dojinshi (fan-made manga) is at its heart.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="fanart-preview">
+      <h2>Community Fanart</h2>
+      <div class="gallery">
+
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add fanart here
+          </div>
+          <div class="gallery-caption">Slot 1 — artist credit</div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add fanart here
+          </div>
+          <div class="gallery-caption">Slot 2 — artist credit</div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add fanart here
+          </div>
+          <div class="gallery-caption">Slot 3 — artist credit</div>
+        </div>
+
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add fanart here
+          </div>
+          <div class="gallery-caption">Slot 4 — artist credit</div>
+        </div>
+
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <a href="art.html" class="btn">View Full Gallery</a>
+      </div>
+    </section>
+
+    <div class="submit-banner">
+      <h2>Submit Your Fanart</h2>
+      <p>Created something inspired by your favourite series? We'd love to feature it — credit always given.</p>
+      <a href="mailto:hello@clientanime.com" class="btn">Send Your Art</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <a href="index.html" class="nav-logo">Ani<span>Verse</span></a>
+      <nav class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="art.html">Art</a>
+      </nav>
+      <p>&copy; 2026 AniVerse &mdash; All fanart belongs to its respective creators.</p>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+</body>
+</html>

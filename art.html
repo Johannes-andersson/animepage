@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniVerse — Anime Art</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Art-page filter bar */
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* Masonry-style large gallery */
+    .art-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .art-item {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .art-item:nth-child(3n+1) { aspect-ratio: 3/4; }
+    .art-item:nth-child(3n+2) { aspect-ratio: 1/1; }
+    .art-item:nth-child(3n)   { aspect-ratio: 4/5; }
+
+    .art-item:hover {
+      border-color: var(--pink);
+      box-shadow: 0 0 24px var(--glow-k);
+      transform: translateY(-4px);
+    }
+
+    .art-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: rgba(245,240,255,0.15);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .art-placeholder svg { width: 44px; height: 44px; }
+
+    .art-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .art-item:hover img { transform: scale(1.06); }
+
+    .art-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 2.5rem 1rem 0.9rem;
+      background: linear-gradient(to top, rgba(8,8,15,0.95), transparent);
+      transform: translateY(4px);
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    .art-item:hover .art-info {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .art-info .artist {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--pink2);
+    }
+
+    .art-info .series {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    /* Upload callout */
+    .upload-card {
+      grid-column: span 1;
+      aspect-ratio: 3/4;
+      border-radius: 12px;
+      border: 2px dashed rgba(124,58,237,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+      padding: 1.5rem;
+      background: rgba(124,58,237,0.04);
+      transition: border-color 0.2s;
+    }
+
+    .upload-card:hover { border-color: var(--pink); }
+
+    .upload-card svg {
+      width: 44px; height: 44px;
+      color: var(--purple2);
+    }
+
+    .upload-card p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled" id="navbar">
+    <a href="index.html" class="nav-logo">Ani<span>Verse</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="reviews.html">Movie Reviews</a></li>
+      <li><a href="art.html" class="active">Anime Art</a></li>
+    </ul>
+    <button class="nav-burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="page-hero">
+    <h1>Anime <span>Art</span></h1>
+    <p>Original fanart from creators around the world. Submit yours and get featured with full credit.</p>
+  </div>
+
+  <main>
+
+    <section>
+      <div class="filter-bar">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Action</button>
+        <button class="filter-btn">Romance</button>
+        <button class="filter-btn">Fantasy</button>
+        <button class="filter-btn">Sci-Fi</button>
+        <button class="filter-btn">Horror</button>
+        <button class="filter-btn">Slice of Life</button>
+      </div>
+
+      <div class="art-gallery">
+
+        <!-- Slot 1 -->
+        <div class="art-item">
+          <div class="art-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add art here
+          </div>
+          <div class="art-info">
+            <div class="artist">Artist Name</div>
+            <div class="series">Series / Original</div>
+          </div>
+        </div>
+
+        <!-- Slot 2 -->
+        <div class="art-item">
+          <div class="art-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add art here
+          </div>
+          <div class="art-info">
+            <div class="artist">Artist Name</div>
+            <div class="series">Series / Original</div>
+          </div>
+        </div>
+
+        <!-- Slot 3 -->
+        <div class="art-item">
+          <div class="art-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add art here
+          </div>
+          <div class="art-info">
+            <div class="artist">Artist Name</div>
+            <div class="series">Series / Original</div>
+          </div>
+        </div>
+
+        <!-- Slot 4 -->
+        <div class="art-item">
+          <div class="art-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add art here
+          </div>
+          <div class="art-info">
+            <div class="artist">Artist Name</div>
+            <div class="series">Series / Original</div>
+          </div>
+        </div>
+
+        <!-- Slot 5 -->
+        <div class="art-item">
+          <div class="art-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add art here
+          </div>
+          <div class="art-info">
+            <div class="artist">Artist Name</div>
+            <div class="series">Series / Original</div>
+          </div>
+        </div>
+
+        <!-- Slot 6 -->
+        <div class="art-item">
+          <div class="art-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add art here
+          </div>
+          <div class="art-info">
+            <div class="artist">Artist Name</div>
+            <div class="series">Series / Original</div>
+          </div>
+        </div>
+
+        <!-- Slot 7 -->
+        <div class="art-item">
+          <div class="art-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add art here
+          </div>
+          <div class="art-info">
+            <div class="artist">Artist Name</div>
+            <div class="series">Series / Original</div>
+          </div>
+        </div>
+
+        <!-- Slot 8 -->
+        <div class="art-item">
+          <div class="art-placeholder">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zm-10-5.5 2.5 3.01L17 12l4 5H3z"/></svg>
+            Add art here
+          </div>
+          <div class="art-info">
+            <div class="artist">Artist Name</div>
+            <div class="series">Series / Original</div>
+          </div>
+        </div>
+
+        <!-- Submit slot -->
+        <div class="upload-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5"/>
+          </svg>
+          <p>Your art could be here</p>
+          <a href="mailto:hello@clientanime.com" class="btn" style="font-size:0.78rem;padding:0.55rem 1.25rem;">Submit Art</a>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="submit-banner" style="margin-top:3rem;">
+      <h2>Share Your Work</h2>
+      <p>All styles welcome — digital paintings, line art, pixel art, traditional media. Credit is always given with a link to your profile.</p>
+      <a href="mailto:hello@clientanime.com" class="btn">Submit Your Art</a>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <a href="index.html" class="nav-logo">Ani<span>Verse</span></a>
+      <nav class="footer-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="reviews.html">Reviews</a>
+        <a href="art.html">Art</a>
+      </nav>
+      <p>&copy; 2026 AniVerse &mdash; All fanart belongs to its respective creators.</p>
+    </div>
+  </footer>
+
+  <script src="nav.js"></script>
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
